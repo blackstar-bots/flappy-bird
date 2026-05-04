@@ -1,0 +1,166 @@
+:root {
+  color: #18313a;
+  background: #eff8ef;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 216, 77, 0.28), transparent 26%),
+    linear-gradient(135deg, #e9f6ff 0%, #eef8dd 46%, #ffe9b9 100%);
+}
+
+.game-layout {
+  width: min(100%, 720px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  justify-items: center;
+}
+
+.hud {
+  width: min(100%, 520px);
+  display: grid;
+  grid-template-columns: minmax(82px, 1fr) auto minmax(82px, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  color: #18313a;
+}
+
+.hud h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 2.6rem, 2.6rem);
+  line-height: 1;
+  text-align: center;
+}
+
+.hud div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hud div:last-child {
+  justify-items: end;
+}
+
+.hud span {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #46717a;
+}
+
+.hud strong {
+  font-size: 1.65rem;
+  line-height: 1;
+  color: #14272e;
+}
+
+.canvas-wrap {
+  width: min(100%, 460px);
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+}
+
+.game-canvas {
+  display: block;
+  max-width: 100%;
+  touch-action: manipulation;
+  border: 4px solid #18313a;
+  border-radius: 8px;
+  box-shadow: 0 18px 48px rgba(24, 49, 58, 0.22);
+  background: #81d9ef;
+}
+
+.controls {
+  width: min(100%, 420px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.controls button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.primary-button {
+  color: #18313a;
+  background: #ffd84d;
+  box-shadow: inset 0 -4px 0 rgba(141, 94, 16, 0.22);
+}
+
+.secondary-button {
+  color: #f7fbf8;
+  background: #1e6f7f;
+  box-shadow: inset 0 -4px 0 rgba(9, 45, 54, 0.28);
+}
+
+.controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.controls button:focus-visible {
+  outline: 3px solid #f46f34;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .game-layout {
+    gap: 10px;
+  }
+
+  .hud {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hud h1 {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    font-size: 1.7rem;
+  }
+
+  .hud div {
+    grid-row: 2;
+  }
+
+  .canvas-wrap {
+    min-height: 0;
+  }
+}
